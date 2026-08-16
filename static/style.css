@@ -1,0 +1,480 @@
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.30), transparent 35%),
+        linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-text {
+    color: #cbd5e1 !important;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    color: white;
+    padding: 20px 0 10px;
+}
+
+.house-icon {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 10px 30px rgba(99, 102, 241, 0.4),
+        0 0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+.hero-section h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.hero-section p {
+    font-size: 17px;
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   MAIN PREDICTION CARD
+========================================= */
+
+.prediction-card {
+    background: rgba(255, 255, 255, 0.97);
+
+    border-radius: 24px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.30);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.card-header-custom {
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.card-header-custom h2 {
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #1e293b;
+
+    margin-bottom: 8px;
+}
+
+.card-header-custom p {
+    color: #64748b;
+
+    font-size: 15px;
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FORM LABELS
+========================================= */
+
+.prediction-card label {
+    display: block;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   INPUT GROUP
+========================================= */
+
+.input-group {
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.input-group-text {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+    color: white;
+
+    border: none;
+
+    min-width: 48px;
+
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+
+    border: 1px solid #cbd5e1;
+
+    font-size: 15px;
+
+    color: #334155;
+
+    background-color: #ffffff;
+
+    transition: all 0.25s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.12);
+
+    outline: none;
+}
+
+
+/* =========================================
+   SMALL DESCRIPTION TEXT
+========================================= */
+
+.prediction-card small {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   PREDICT BUTTON
+========================================= */
+
+.predict-btn {
+    border: none;
+
+    min-width: 260px;
+
+    padding: 15px 30px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(99, 102, 241, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+.predict-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(99, 102, 241, 0.45);
+
+    background:
+        linear-gradient(135deg, #4f46e5, #7c3aed, #9333ea);
+}
+
+.predict-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   PREDICTION RESULT
+========================================= */
+
+.prediction-result {
+    margin-top: 35px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f5f3ff,
+            #faf5ff
+        );
+
+    border: 1px solid #ddd6fe;
+
+    box-shadow:
+        0 10px 30px rgba(99, 102, 241, 0.12);
+
+    animation: resultAppear 0.5s ease;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   RESULT ICON
+========================================= */
+
+.result-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    background:
+        linear-gradient(135deg, #6366f1, #a855f7);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+
+/* =========================================
+   RESULT TITLE
+========================================= */
+
+.result-title {
+    color: #64748b;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   RESULT PRICE
+========================================= */
+
+.prediction-result h2 {
+    font-size: 38px;
+
+    font-weight: 800;
+
+    color: #5b21b6;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   RESULT DESCRIPTION
+========================================= */
+
+.result-description {
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+
+    padding: 25px 15px;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FORM VALIDATION
+========================================= */
+
+.form-control:invalid:not(:placeholder-shown),
+.form-select:invalid {
+    border-color: #cbd5e1;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+
+    .hero-section p {
+        font-size: 15px;
+    }
+
+    .prediction-card {
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+    .card-header-custom h2 {
+        font-size: 24px;
+    }
+
+    .predict-btn {
+        width: 100%;
+
+        min-width: unset;
+    }
+
+    .prediction-result h2 {
+        font-size: 30px;
+    }
+
+    .navbar-text {
+        display: none;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding-top: 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 28px;
+    }
+
+    .house-icon {
+        width: 70px;
+        height: 70px;
+
+        font-size: 34px;
+    }
+
+    .prediction-card {
+        padding: 20px 15px;
+    }
+
+    .prediction-result {
+        padding: 25px 15px;
+    }
+}

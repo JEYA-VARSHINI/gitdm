@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction | ML</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center w-100">
+
+            <div class="navbar-brand">
+                🏠 HousePrice AI
+            </div>
+
+            <div class="navbar-text">
+                Machine Learning Prediction System
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<section class="hero-section text-center">
+
+    <div class="container">
+
+        <div class="house-icon">
+            🏠
+        </div>
+
+        <h1>House Price Prediction</h1>
+
+        <p>
+            AI-powered house price estimation using Machine Learning
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<div class="container my-4">
+
+    <div class="prediction-card">
+
+        <!-- Card Header -->
+
+        <div class="card-header-custom">
+
+            <h2>
+                🏡 Enter House Details
+            </h2>
+
+            <p>
+                Provide the property information below to estimate
+                the house price.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             PREDICTION FORM
+        ====================================== -->
+
+        <form action="/predict" method="POST">
+
+            <div class="row">
+
+
+                <!-- =================================
+                     1. LOT AREA
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Lot Area
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            📐
+                        </span>
+
+                        <input
+                            type="number"
+                            name="LotArea"
+                            class="form-control"
+                            value="8000"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Lot size in square feet
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     2. OVERALL QUALITY
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Overall Quality
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            ⭐
+                        </span>
+
+                        <input
+                            type="number"
+                            name="OverallQual"
+                            class="form-control"
+                            min="1"
+                            max="10"
+                            value="7"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Overall material and finish quality (1–10)
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     3. OVERALL CONDITION
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Overall Condition
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🔧
+                        </span>
+
+                        <input
+                            type="number"
+                            name="OverallCond"
+                            class="form-control"
+                            min="1"
+                            max="10"
+                            value="7"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Overall condition of the property (1–10)
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     4. YEAR BUILT
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Year Built
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            📅
+                        </span>
+
+                        <input
+                            type="number"
+                            name="YearBuilt"
+                            class="form-control"
+                            min="1800"
+                            max="2026"
+                            value="2000"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Original construction year
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     5. GR LIV AREA
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Living Area
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🏠
+                        </span>
+
+                        <input
+                            type="number"
+                            name="GrLivArea"
+                            class="form-control"
+                            min="0"
+                            value="1500"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Above-ground living area in sq ft
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     6. TOTAL BASEMENT SF
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Total Basement Area
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🧱
+                        </span>
+
+                        <input
+                            type="number"
+                            name="TotalBsmtSF"
+                            class="form-control"
+                            min="0"
+                            value="800"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Total basement area in sq ft
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     7. FULL BATH
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Full Bathrooms
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🚿
+                        </span>
+
+                        <input
+                            type="number"
+                            name="FullBath"
+                            class="form-control"
+                            min="0"
+                            max="10"
+                            value="2"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Number of full bathrooms
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     8. BEDROOMS
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Bedrooms
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🛏️
+                        </span>
+
+                        <input
+                            type="number"
+                            name="BedroomAbvGr"
+                            class="form-control"
+                            min="0"
+                            max="20"
+                            value="3"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Bedrooms above ground
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     9. KITCHEN QUALITY
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Kitchen Quality
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🍳
+                        </span>
+
+                        <select
+                            name="KitchenQual"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="Ex">
+                                Excellent
+                            </option>
+
+                            <option value="Gd" selected>
+                                Good
+                            </option>
+
+                            <option value="TA">
+                                Typical
+                            </option>
+
+                            <option value="Fa">
+                                Fair
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <small>
+                        Overall kitchen quality
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     10. FIREPLACES
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Fireplaces
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🔥
+                        </span>
+
+                        <input
+                            type="number"
+                            name="Fireplaces"
+                            class="form-control"
+                            min="0"
+                            max="10"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Number of fireplaces
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     11. GARAGE CARS
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Garage Capacity
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🚗
+                        </span>
+
+                        <input
+                            type="number"
+                            name="GarageCars"
+                            class="form-control"
+                            min="0"
+                            max="10"
+                            value="2"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Number of cars the garage can hold
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     12. GARAGE AREA
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Garage Area
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🚘
+                        </span>
+
+                        <input
+                            type="number"
+                            name="GarageArea"
+                            class="form-control"
+                            min="0"
+                            value="500"
+                            required
+                        >
+
+                    </div>
+
+                    <small>
+                        Garage area in square feet
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     13. NEIGHBORHOOD
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Neighborhood
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            📍
+                        </span>
+
+                        <select
+                            name="Neighborhood"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="NAmes">
+                                NAmes
+                            </option>
+
+                            <option value="CollgCr">
+                                College Creek
+                            </option>
+
+                            <option value="OldTown">
+                                Old Town
+                            </option>
+
+                            <option value="Edwards">
+                                Edwards
+                            </option>
+
+                            <option value="Somerst">
+                                Somerset
+                            </option>
+
+                            <option value="NridgHt">
+                                Northridge Heights
+                            </option>
+
+                            <option value="Gilbert">
+                                Gilbert
+                            </option>
+
+                            <option value="Sawyer">
+                                Sawyer
+                            </option>
+
+                            <option value="SawyerW">
+                                Sawyer West
+                            </option>
+
+                            <option value="BrkSide">
+                                Brookside
+                            </option>
+
+                            <option value="Crawfor">
+                                Crawford
+                            </option>
+
+                            <option value="NoRidge">
+                                Northridge
+                            </option>
+
+                            <option value="Timber">
+                                Timberland
+                            </option>
+
+                            <option value="StoneBr">
+                                Stone Brook
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <small>
+                        Location of the property
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     14. GARAGE TYPE
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Garage Type
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🚙
+                        </span>
+
+                        <select
+                            name="GarageType"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="Attchd">
+                                Attached Garage
+                            </option>
+
+                            <option value="Detchd">
+                                Detached Garage
+                            </option>
+
+                            <option value="BuiltIn">
+                                Built-In Garage
+                            </option>
+
+                            <option value="Basment">
+                                Basement Garage
+                            </option>
+
+                            <option value="CarPort">
+                                Car Port
+                            </option>
+
+                            <option value="None">
+                                No Garage
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <small>
+                        Type of garage available
+                    </small>
+
+                </div>
+
+
+                <!-- =================================
+                     15. SALE CONDITION
+                ================================== -->
+
+                <div class="col-md-6 mb-4">
+
+                    <label>
+                        Sale Condition
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            🏷️
+                        </span>
+
+                        <select
+                            name="SaleCondition"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="Normal">
+                                Normal Sale
+                            </option>
+
+                            <option value="Abnorml">
+                                Abnormal Sale
+                            </option>
+
+                            <option value="Partial">
+                                Partial Sale
+                            </option>
+
+                            <option value="Family">
+                                Family Sale
+                            </option>
+
+                            <option value="Alloca">
+                                Allocation
+                            </option>
+
+                            <option value="AdjLand">
+                                Adjacent Land
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <small>
+                        Condition of the property sale
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 PREDICT BUTTON
+            ====================================== -->
+
+            <div class="text-center mt-3">
+
+                <button
+                    type="submit"
+                    class="predict-btn"
+                >
+
+                    🔮 Predict House Price
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- =====================================
+             PREDICTION RESULT
+        ====================================== -->
+
+        {% if prediction is defined %}
+
+        <div class="prediction-result">
+
+            <div class="result-icon">
+                💰
+            </div>
+
+            <div class="result-title">
+                Estimated Property Value
+            </div>
+
+            <h2>
+                ₹ {{ "{:,.2f}".format(prediction) }}
+            </h2>
+
+            <p class="result-description">
+                Estimated using your trained Machine Learning model.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <p>
+        🏠 HousePrice AI &nbsp; | &nbsp;
+        Machine Learning House Price Prediction
+    </p>
+
+    <p>
+        Built with Python • Flask • Scikit-learn • XGBoost
+    </p>
+
+</footer>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
